@@ -1,8 +1,8 @@
-// src/books/books.controller.ts
-import { Controller, Get, Post, Put, Delete, Param, Body } from '@nestjs/common';
+import { Controller, Get, Post, Put, Delete, Param, Body, Patch } from '@nestjs/common';
 import { BooksService } from './books.service';
 import { CreateBookDto } from './dto/create-book.dto';
 import { UpdateBookDto } from './dto/update-book.dto';
+import { BorrowBookDto } from './dto/borrow-book.dto';
 
 @Controller('books')
 export class BooksController {
@@ -36,5 +36,15 @@ export class BooksController {
   @Delete(':id')
   remove(@Param('id') id: string) {
     return this.booksService.remove(id);
+  }
+
+  @Patch('borrow/:id')
+  borrow(@Param('id') id: string, @Body() dto: BorrowBookDto) {
+    return this.booksService.borrow(id, dto);
+  }
+
+  @Patch('return/:id')
+  returnBook(@Param('id') id: string) {
+    return this.booksService.returnBook(id);
   }
 }
