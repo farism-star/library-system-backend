@@ -9,4 +9,7 @@ export class CreateBookDto {
   @IsNotEmpty()
   @IsString()
   author: string;
+  @IsNotEmpty()
+  @IsString()
+  category: string;
 }

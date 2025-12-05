@@ -9,6 +9,7 @@ import { PrismaModule } from './prisma/prisma.module';
 import { AdminModule } from './admin/admin.module';
 import { UsersModule } from './user/users.module';
 import { BooksModule } from './book/books.module';
+import { StatisticsModule } from './statistics/statistics.module';
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import { BooksModule } from './book/books.module';
     AuthModule,
     AdminModule,
     UsersModule,
+    StatisticsModule,
     BooksModule,
     JwtModule.register({
       secret: process.env.JWT_SECRET || 'default_secret',
